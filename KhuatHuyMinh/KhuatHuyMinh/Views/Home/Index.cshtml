@@ -1,0 +1,136 @@
+@model IEnumerable<KhuatHuyMinh.Models.Product>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<h2 id="products-list" class="mb-4 border-bottom pb-2">Danh sách sản phẩm nổi bật</h2>
+<div class="row g-4">
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center py-5">
+            <p class="text-muted fs-5">Hiện tại cửa hàng chưa có sản phẩm nào được đăng.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var product in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card product-card h-100" style="cursor: pointer;" 
+                        data-bs-toggle="modal" data-bs-target="#productModal"
+                        data-bs-name="@product.Name"
+                        data-bs-img="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://picsum.photos/id/" + (product.Id + 100) + "/600/400" : product.ImageUrl)"
+                        data-bs-subimgs="@(product.ImageUrls != null && product.ImageUrls.Any() ? string.Join(",", product.ImageUrls) : "")"
+                        data-bs-price="@product.Price.ToString("N0") VNĐ"
+                        data-bs-desc="@product.Description">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://picsum.photos/id/" + (product.Id + 100) + "/600/400" : product.ImageUrl)" class="card-img-top" alt="@product.Name" style="object-fit: cover; height: 200px;">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">@product.Name</h5>
+                        <p class="card-text text-muted small text-truncate">@product.Description</p>
+                        <span class="badge bg-danger fs-6 mb-3 align-self-start">@product.Price.ToString("N0") VNĐ</span>
+                        <button class="btn btn-primary btn-sm mt-auto w-100" onclick="event.stopPropagation()">🛒 Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-bottom-0">
+                <h5 class="modal-title fw-bold" id="productModalLabel">Chi tiết sản phẩm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 pt-0">
+                <div class="row g-4">
+                    <div class="col-md-6 text-center">
+                        <img src="" id="modalProductImg" class="img-fluid rounded shadow-sm border mb-3" alt="Product Image" style="max-height: 280px; width: 100%; object-fit: cover;">
+                        <div id="modalThumbnails" class="d-flex flex-wrap gap-2 justify-content-center"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="fw-bold mb-2 text-dark" id="modalProductName"></h3>
+                        <p class="text-danger fs-4 fw-bold mb-3" id="modalProductPrice"></p>
+                        <hr>
+                        <h6 class="fw-bold">Mô tả sản phẩm:</h6>
+                        <p class="text-secondary small lh-lg" id="modalProductDesc"></p>
+                        <div class="mt-4 d-grid">
+                            <button class="btn btn-primary btn-lg fw-bold">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const productModal = document.getElementById('productModal');
+            if (productModal) {
+                productModal.addEventListener('show.bs.modal', event => {
+                    const card = event.relatedTarget;
+                    const name = card.getAttribute('data-bs-name');
+                    const img = card.getAttribute('data-bs-img');
+                    const price = card.getAttribute('data-bs-price');
+                    const desc = card.getAttribute('data-bs-desc');
+                    const subimgsRaw = card.getAttribute('data-bs-subimgs');
+
+                    productModal.querySelector('#modalProductName').textContent = name;
+                    productModal.querySelector('#modalProductImg').src = img;
+                    productModal.querySelector('#modalProductPrice').textContent = price;
+                    productModal.querySelector('#modalProductDesc').textContent = desc;
+
+                    const thumbnailsContainer = productModal.querySelector('#modalThumbnails');
+                    thumbnailsContainer.innerHTML = ''; // Reset thumbnails
+
+                    // Add main image as the first thumbnail
+                    const mainThumb = document.createElement('img');
+                    mainThumb.src = img;
+                    mainThumb.className = 'img-thumbnail';
+                    mainThumb.style.width = '60px';
+                    mainThumb.style.height = '60px';
+                    mainThumb.style.objectFit = 'cover';
+                    mainThumb.style.cursor = 'pointer';
+                    mainThumb.style.border = '2px solid #0d6efd';
+                    mainThumb.addEventListener('click', () => {
+                        productModal.querySelector('#modalProductImg').src = img;
+                        clearActiveBorders();
+                        mainThumb.style.border = '2px solid #0d6efd';
+                    });
+                    thumbnailsContainer.appendChild(mainThumb);
+
+                    if (subimgsRaw) {
+                        const subimgs = subimgsRaw.split(',');
+                        subimgs.forEach(subImgUrl => {
+                            if (subImgUrl) {
+                                const thumb = document.createElement('img');
+                                thumb.src = subImgUrl;
+                                thumb.className = 'img-thumbnail';
+                                thumb.style.width = '60px';
+                                thumb.style.height = '60px';
+                                thumb.style.objectFit = 'cover';
+                                thumb.style.cursor = 'pointer';
+                                thumb.style.border = '1px solid #dee2e6';
+                                thumb.addEventListener('click', () => {
+                                    productModal.querySelector('#modalProductImg').src = subImgUrl;
+                                    clearActiveBorders();
+                                    thumb.style.border = '2px solid #0d6efd';
+                                });
+                                thumbnailsContainer.appendChild(thumb);
+                            }
+                        });
+                    }
+
+                    function clearActiveBorders() {
+                        const thumbs = thumbnailsContainer.querySelectorAll('img');
+                        thumbs.forEach(t => t.style.border = '1px solid #dee2e6');
+                    }
+                });
+            }
+        });
+    </script>
+}

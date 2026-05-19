@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - MINH SHOP</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome cho icon mạng xã hội -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS tùy chỉnh -->
+    <link rel="stylesheet" href="~/CSS/Style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Thanh trên: Logo/Tên cửa hàng -->
+    <header class="bg-white border-bottom py-3">
+        <div class="container d-flex justify-content-center align-items-center">
+            <a class="navbar-brand fs-1 fw-bolder text-dark" asp-area="" asp-controller="Home" asp-action="Index" style="letter-spacing: 2px;">
+                <span class="text-primary">MINH</span>SHOP
+            </a>
+        </div>
+    </header>
+
+    <!-- Thanh dưới: Menu điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" asp-area="" asp-controller="Product" asp-action="Index">Danh sách sản phẩm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" asp-area="" asp-controller="Product" asp-action="Management">Quản lý sản phẩm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" asp-area="" asp-controller="Category" asp-action="Index">Quản lý danh mục</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-uppercase" href="#contact">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner chào mừng và Mạng xã hội dưới thanh menu (chỉ hiển thị ở Trang chủ) -->
+    @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+    {
+        <div class="banner-wrapper mt-4">
+            <div class="row g-4 align-items-stretch">
+                <!-- Cột trái: Hero Banner (Tự động co giãn theo cột phải) -->
+                <div class="col-lg-8 d-flex">
+                    <div class="hero-banner w-100 mb-0 d-flex align-items-center">
+                        <div class="row align-items-center g-4 w-100">
+                            <div class="col-md-8 text-start">
+                                <span class="badge bg-light text-primary fw-bold text-uppercase px-3 py-1 mb-3 shadow-sm" style="letter-spacing: 1px; font-size: 0.8rem;">🔥 Siêu Ưu Đãi Hè 2026</span>
+                                <h1 class="hero-banner-title" style="font-size: 2.3rem;">Khám Phá Thế Giới Công Nghệ Đỉnh Cao</h1>
+                                <p class="hero-banner-subtitle mb-4" style="font-size: 1rem; opacity: 0.9;">Chào mừng bạn đến với <strong>MINHSHOP</strong> - thiên đường mua sắm thiết bị công nghệ chính hãng. Nâng tầm trải nghiệm sống của bạn.</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="#products-list" class="hero-banner-btn-primary py-2 px-3" style="font-size: 0.9rem;"><i class="fas fa-shopping-cart me-2"></i>Mua Ngay</a>
+                                    <a href="#contact" class="hero-banner-btn-secondary py-2 px-3" style="font-size: 0.9rem;"><i class="fas fa-phone-alt me-2"></i>Liên Hệ</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-none d-md-block">
+                                <img src="https://picsum.photos/id/0/400/280" class="img-fluid rounded-3 shadow-lg float-animation" alt="Tech Banner" style="border: 4px solid rgba(255,255,255,0.25); max-height: 160px; width: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cột phải: Kết nối mạng xã hội (Khung đỏ mà user chỉ định) -->
+                <div class="col-lg-4 d-flex">
+                    <div class="card social-card border-0 w-100 d-flex flex-column justify-content-center" style="border-radius: 16px !important; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.25) !important;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-center">
+                            <h5 class="card-title mb-3 fw-bold text-uppercase text-white small" style="letter-spacing: 0.8px; font-size: 0.9rem; margin-top: 0;">🌐 Kết nối mạng xã hội</h5>
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                                <li><a href="#" class="social-link py-2 px-3 d-flex align-items-center gap-2" style="border-radius: 10px; font-size: 0.9rem;"><i class="fab fa-facebook fa-lg"></i> Facebook</a></li>
+                                <li><a href="#" class="social-link py-2 px-3 d-flex align-items-center gap-2" style="border-radius: 10px; font-size: 0.9rem;"><i class="fab fa-twitter fa-lg"></i> Twitter</a></li>
+                                <li><a href="#" class="social-link py-2 px-3 d-flex align-items-center gap-2" style="border-radius: 10px; font-size: 0.9rem;"><i class="fab fa-instagram fa-lg"></i> Instagram</a></li>
+                                <li><a href="#" class="social-link py-2 px-3 d-flex align-items-center gap-2" style="border-radius: 10px; font-size: 0.9rem;"><i class="fab fa-linkedin fa-lg"></i> LinkedIn</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Bố cục chính Full-width thoáng đãng, cân đối -->
+    <main class="container my-5 flex-grow-1">
+        <div class="row g-4">
+            <div class="col-12" id="main-content">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <!-- 1.1.5 Chân trang (Footer) -->
+    <footer class="py-5 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3 text-primary">Về chúng tôi</h5>
+                    <p class="small text-secondary lh-lg">Chuyên cung cấp thiết bị công nghệ chính hãng, giá tốt và dịch vụ hậu mãi tận tâm.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3 text-primary">Liên kết nhanh</h5>
+                    <ul class="list-unstyled small lh-lg mb-0">
+                        <li><a href="#" class="text-secondary text-decoration-none">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4" id="contact">
+                    <h5 class="fw-bold mb-3 text-primary">Liên hệ</h5>
+                    <ul class="list-unstyled small text-secondary lh-lg mb-0">
+                        <li>📍 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li>📞 1900 1234</li>
+                        <li>✉️ support@myshop.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-5 pt-3 border-top border-secondary">
+                <p class="mb-0 small text-secondary">&copy; 2026 MyShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

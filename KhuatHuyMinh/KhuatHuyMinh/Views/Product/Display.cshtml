@@ -1,0 +1,36 @@
+@model KhuatHuyMinh.Models.Product
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<div class="mb-4 pb-2 border-bottom">
+    <h2 class="fw-bold text-dark">Chi tiết sản phẩm</h2>
+</div>
+
+<div class="card border-0 shadow-sm rounded overflow-hidden bg-white">
+    <div class="row g-0">
+        <div class="col-md-5 bg-light d-flex flex-column align-items-center justify-content-center p-4">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://picsum.photos/id/103/600/400" : Model.ImageUrl)" class="img-fluid rounded shadow-sm mb-3" alt="@Model.Name" style="max-height: 250px; object-fit: cover;">
+            @if (Model.ImageUrls != null && Model.ImageUrls.Any())
+            {
+                <div class="d-flex flex-wrap gap-2 justify-content-center">
+                    @foreach (var imgUrl in Model.ImageUrls)
+                    {
+                        <img src="@imgUrl" class="img-thumbnail" alt="@Model.Name" style="width: 80px; height: 80px; object-fit: cover; cursor: pointer;">
+                    }
+                </div>
+            }
+        </div>
+        <div class="col-md-7 p-4">
+            <h3 class="fw-bold text-dark mb-2">@Model.Name</h3>
+            <p class="text-danger fs-4 fw-bold mb-3">@Model.Price.ToString("N0") VNĐ</p>
+            <hr>
+            <h6 class="fw-bold text-secondary mb-2">Mô tả sản phẩm:</h6>
+            <p class="text-muted lh-lg">@Model.Description</p>
+            <div class="mt-4 pt-2 d-flex gap-2">
+                <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4"><i class="fas fa-edit me-2"></i>Chỉnh sửa</a>
+                <a asp-action="Management" class="btn btn-outline-secondary px-4"><i class="fas fa-arrow-left me-2"></i>Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
